@@ -70,17 +70,21 @@ function extractRequirements(jd: string) {
   return { requirements: out };
 }
 
-function cvYears(cv: string): { years: number; quote: string } | null {
-  let best: { years: number; quote: string } | null = null;
+function cvYears(cv: string, domain: string[]): { years: number; quote: string; inDomain: boolean } | null {
+  let best: { years: number; quote: string; inDomain: boolean } | null = null;
   for (const unit of quoteUnits(cv)) {
     const m = unit.match(/(\d+(?:\.\d+)?)\s*\+?\s*years?/i);
     if (m && /experience|engineer|developer|work|professional/i.test(unit)) {
       const years = Number(m[1]);
-      if (!best || years > best.years) best = { years, quote: unit };
+      const inDomain = domain.length === 0 || domain.some((t) => hasTerm(unit, t));
+      const better = !best || (inDomain && !best.inDomain) || (inDomain === best.inDomain && years > best.years);
+      if (better) best = { years, quote: unit, inDomain };
     }
   }
   return best;
 }
+
+const GENERIC_EXPERIENCE = new Set(["professional", "development", "industry", "hands-on", "total", "overall", "commercial"]);
 
 interface MockReq {
   id: string;
@@ -92,7 +96,16 @@ function assessOne(cv: string, r: MockReq) {
   const units = quoteUnits(cv);
   if (r.kind === "experience") {
     const need = r.text.match(/(\d+(?:\.\d+)?)\s*\+?\s*(?:-\s*\d+\s*)?years?/i);
-    const have = cvYears(cv);
+    const domain = keywords(r.text).filter((k) => !GENERIC_EXPERIENCE.has(k));
+    const have = cvYears(cv, domain);
+    if (need && have && !have.inDomain) {
+      return {
+        requirement_id: r.id,
+        status: "not_met",
+        cv_quote: have.quote,
+        reasoning: `The CV's stated experience is not in ${domain.join(", ")}.`
+      };
+    }
     if (need && have) {
       const ok = have.years >= Number(need[1]);
       return {

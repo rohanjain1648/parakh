@@ -36,6 +36,7 @@ export interface RunState {
   drafts: Record<string, Draft>;
   delivery: Record<string, { status: "sent" | "denied"; by: string; reason: string }>;
   notes: Record<string, string[]>;
+  overrides: Record<string, { outcome: string; note: string; by: string; at: string }>;
   events: RunEvent[];
   summary?: string;
   error?: string;

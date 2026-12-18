@@ -17,7 +17,7 @@ async function setup(files: string[]) {
   const run: RunState = {
     id: "run-test", createdAt: new Date().toISOString(), status: "screening", provider: "mock", agentModel: "planner", job,
     candidates: [...inputs.values()].map((c) => ({ id: c.id, label: c.label })),
-    results: {}, drafts: {}, delivery: {}, notes: {}, events: []
+    results: {}, drafts: {}, delivery: {}, notes: {}, overrides: {}, events: []
   };
   return { llm, run, inputs, store: new Store(null), log: (k: string, t: string) => run.events.push({ at: "", kind: k, text: t }) };
 }

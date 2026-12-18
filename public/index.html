@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parakh: screening with evidence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <svg class="stone" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="34" height="26" rx="5" fill="#1F2D38"/><path d="M9 25 L18 14" stroke="#D9B45A" stroke-width="2.4" stroke-linecap="round"/><path d="M15 27 L25 15" stroke="#D9B45A" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M22 27 L30 18" stroke="#D9B45A" stroke-width="1" stroke-linecap="round" opacity=".5"/></svg>
+      <div>
+        <h1>Parakh</h1>
+        <p class="tagline">Screens CVs against your job description, shows the evidence for every call, and never sees who the candidate is.</p>
+      </div>
+    </div>
+    <dl class="config" id="config"></dl>
+  </header>
+
+  <main class="layout">
+    <aside class="setup" aria-label="Screening setup">
+      <section>
+        <div class="row-between">
+          <h2><label for="jd">Job description</label></h2>
+          <button class="link" id="loadSamples" type="button">Use the sample job and CVs</button>
+        </div>
+        <textarea id="jd" rows="14" placeholder="Paste the job description. Parakh reads the requirements from it and quotes them back to you."></textarea>
+      </section>
+
+      <section>
+        <h2>CVs</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="files" accept=".txt,.md,text/plain" multiple />
+          <span>Drop .txt CVs here or choose files</span>
+        </label>
+        <details class="paste">
+          <summary>Paste a CV instead</summary>
+          <textarea id="pasteText" rows="6" placeholder="Paste CV text"></textarea>
+          <button type="button" class="secondary" id="addPaste">Add this CV</button>
+        </details>
+        <ul class="cvlist" id="cvlist"></ul>
+      </section>
+
+      <button class="primary" id="start" type="button">Start screening</button>
+      <p class="error" id="setupError" role="alert"></p>
+    </aside>
+
+    <section class="work" id="work" aria-live="polite">
+      <div class="empty" id="empty">
+        <h2>Nothing screened yet</h2>
+        <p>Load the sample job to watch a full run: six CVs, one with a hidden instruction to the AI, two that differ only in name, gender, age and college.</p>
+      </div>
+      <div id="run" hidden>
+        <div class="status" id="status"></div>
+        <section id="approvals" class="approvals" hidden>
+          <h2>Waiting for you</h2>
+          <p class="hint">The agent drafted these emails. Nothing reaches a candidate until you approve it.</p>
+          <div id="approvalList"></div>
+        </section>
+        <section id="job" class="job"></section>
+        <div class="split">
+          <nav class="candidates" id="candidates" aria-label="Candidates"></nav>
+          <article class="detail" id="detail"></article>
+        </div>
+        <section class="logs">
+          <details open>
+            <summary>Agent activity</summary>
+            <ol class="feed" id="feed"></ol>
+          </details>
+          <details>
+            <summary>Audit log</summary>
+            <ol class="feed" id="audit"></ol>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

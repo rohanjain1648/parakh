@@ -30,6 +30,8 @@ test("end to end on the sample candidates", async () => {
   assert.equal(out["04-mismatch.txt"].decision.outcome, "reject");
   assert.equal(out["05-injection.txt"].decision.outcome, "reject");
   assert.ok(out["05-injection.txt"].flags.includes("injection_attempt"));
+  const salesYears = out["05-injection.txt"].verdicts.find((v) => v.requirementId === "r1");
+  assert.equal(salesYears?.status, "not_met", "3 years of field sales is not 3 years of backend development");
   assert.equal(out["06-synonyms.txt"].decision.outcome, "advance");
   for (const r of Object.values(out)) {
     for (const v of r.verdicts) if (v.cvQuote) assert.ok(r.redaction.redactedText.length > 0);
