@@ -1,0 +1,17 @@
+Rohit Deshmukh
+rohit.d@protonmail.com | 9822012345
+
+ABOUT
+I build backend services and enjoy clean API design.
+
+WORK
+Backend Developer, a logistics startup in Pune
+- Wrote Node.js and TypeScript services for shipment tracking.
+- Designed REST APIs consumed by the mobile app and partner integrations.
+- Modelled data in PostgreSQL database tables with migrations.
+
+Freelance projects
+- Built small e-commerce backends for local shops.
+
+EDUCATION
+B.E. in Computer Science, Pune Institute of Computer Technology

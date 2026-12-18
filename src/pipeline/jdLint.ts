@@ -44,8 +44,9 @@ export const JD_LINT_RULES: { category: string; re: RegExp; reason: string }[] =
 ];
 
 export function lintRequirement(text: string): { category: string; reason: string } | null {
-  for (const rule of JD_LINT_RULES) if (rule.re.test(text)) return { category: rule.category, reason: rule.reason };
-  return null;
+  const hits = JD_LINT_RULES.filter((rule) => rule.re.test(text));
+  if (!hits.length) return null;
+  return { category: hits.map((h) => h.category).join(", "), reason: hits.map((h) => h.reason).join(" ") };
 }
 
 export function lintJd(requirements: Requirement[]): Requirement[] {

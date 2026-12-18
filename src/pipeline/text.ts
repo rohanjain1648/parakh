@@ -29,7 +29,7 @@ const STOP = new Set(
     "their they it its will would should must can could may might have has had do does did not no yes than then " +
     "experience experienced knowledge understanding strong good excellent working work ability able skills skill " +
     "proficiency proficient familiarity familiar hands-on solid deep plus etc using use used least minimum years year " +
-    "required preferred nice bonus including such like other related relevant similar candidates candidate role"
+    "required preferred nice bonus another any including such like other related relevant similar candidates candidate role"
   ).split(/\s+/)
 );
 

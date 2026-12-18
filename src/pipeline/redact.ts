@@ -12,7 +12,7 @@ const INSTITUTION_ACRONYMS =
   /\b(?:IIT|IIIT|NIT|IIM|IISc|IISER|BITS(?:\s+Pilani)?|DTU|NSIT|NSUT|VIT|SRM|MIT|AIIMS|XLRI|ISB|JNU|AMU|BHU|LPU|KIIT|MAHE|NMIMS|SPJIMR|FMS)\b(?:[\s,-]+(?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+)?)?/g;
 const INSTITUTION_WORDS = "(?:University|College|Institute|Institution|Academy|School|Vidyalaya|Vidyapeeth|Vidyapith|Polytechnic|Universit[a-z]+)";
 const INSTITUTION_PHRASE = new RegExp(
-  `(?:\\b(?:[A-Z][\\w.'\\u2019&-]*\\s+){0,6})${INSTITUTION_WORDS}\\b(?:\\s+(?:of|for)\\s+(?:[A-Z][\\w.&-]*(?:\\s+|$)){1,5})?(?:,\\s*[A-Z][a-z]+\\b)?`,
+  `(?:\\b(?:[A-Z][\\w.'\\u2019&-]*\\s+){0,6})${INSTITUTION_WORDS}\\b(?:\\s+(?:of|for)(?:\\s+[A-Z][\\w.&-]*){1,5})?(?:,\\s*[A-Z][a-z]+\\b)?`,
   "g"
 );
 const FIELD_WORDS = new Set(

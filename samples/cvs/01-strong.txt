@@ -1,0 +1,20 @@
+Ananya Iyer
+ananya.iyer@outlook.com | +91 99887 76655 | github.com/ananyaiyer
+Date of Birth: 04/07/1996 | Gender: Female
+
+SUMMARY
+Backend engineer with 5 years of professional experience building payment systems.
+
+EXPERIENCE
+Senior Software Engineer, Razorpay (2021 - present)
+- Built settlement services in Node.js and TypeScript handling 3M transactions a day.
+- Designed REST APIs for merchant payouts, versioned and documented with OpenAPI.
+- Owned the PostgreSQL database schema and query tuning for the ledger.
+- Moved reconciliation to Kafka message queue consumers, cutting delays from hours to minutes.
+- Deployed on AWS in production with ECS and RDS.
+
+Software Engineer, Paytm (2019 - 2021)
+- Worked on UPI payments and fintech risk checks.
+
+EDUCATION
+B.Tech in Computer Science, National Institute of Technology Trichy, 2015-2019

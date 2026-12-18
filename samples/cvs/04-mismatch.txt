@@ -1,0 +1,15 @@
+Sneha Kulkarni
+sneha.kulkarni@yahoo.in | +91 90000 11122
+Age: 24 | Marital Status: Unmarried
+
+PROFILE
+Frontend developer with 2 years of experience crafting accessible user interfaces.
+
+EXPERIENCE
+Frontend Developer, Zomato (2022 - 2024)
+- Built React and Redux screens for restaurant onboarding.
+- Improved Lighthouse accessibility score from 62 to 96.
+- Wrote Cypress end-to-end tests.
+
+EDUCATION
+B.Sc in Computer Science, Fergusson College, Pune, 2019-2022

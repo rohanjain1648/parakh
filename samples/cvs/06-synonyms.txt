@@ -1,0 +1,12 @@
+Arjun Mehta
+arjun.mehta@hey.com | +91 97000 33344
+
+EXPERIENCE
+Backend Engineer, CRED (2020 - 2025), 4 years of professional experience in total
+- Wrote TypeScript services on Node.js for the rewards ledger.
+- Designed REST APIs for partner brands.
+- Used Postgres as the primary relational database, including partitioning.
+- Ran on GCP in production with Cloud Run.
+
+EDUCATION
+Bachelor of Technology, Computer Science, Vellore Institute of Technology, 2016-2020
