@@ -1,0 +1,31 @@
+{
+  "name": "parakh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Parakh: evidence-cited, identity-blind CV screening agent with recruiter approval (Future AGI Hacks, Hiring track)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=.env src/server.ts",
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "test": "tsx --test test/*.test.ts",
+    "eval": "tsx --env-file-if-exists=.env evals/run.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/instrumentation": "0.202.0",
+    "@traceai/fi-core": "^1.4.2",
+    "@traceai/openai": "^0.1.18",
+    "openai": "^7.77.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
