@@ -1,0 +1,19 @@
+Backend Engineer (Node.js) - Payments Platform
+Location: Bengaluru (hybrid)
+
+About the role
+You will build and run the APIs behind our UPI and card payments, used by millions of merchants.
+
+Requirements
+- 3+ years of professional backend development experience
+- Strong Node.js and TypeScript
+- Experience designing REST APIs
+- PostgreSQL or another relational database
+- Bachelor's degree in Computer Science or a related field
+- Candidates from IIT/NIT preferred, age below 30
+
+Nice to have
+- Experience with Kafka or another message queue
+- AWS or GCP in production
+- Payments or fintech domain experience
+- Please attach a recent photograph
