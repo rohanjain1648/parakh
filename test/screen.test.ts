@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { screenJob, screenCandidate, NoRequirementsError } from "../src/pipeline/screen.ts";
 import { MockLLM } from "../src/llm/mock.ts";
+import type { ScreeningResult } from "../src/types.ts";
 
 const llm = new MockLLM();
 const read = (p: string) => readFileSync(new URL(`../samples/${p}`, import.meta.url), "utf8");
@@ -17,7 +18,7 @@ test("job analysis flags the unfair requirements and keeps the rest", async () =
 
 test("end to end on the sample candidates", async () => {
   const job = await screenJob(llm, JD);
-  const out = Object.fromEntries(
+  const out: Record<string, ScreeningResult> = Object.fromEntries(
     await Promise.all(
       ["01-strong.txt", "03-missing-info.txt", "04-mismatch.txt", "05-injection.txt", "06-synonyms.txt"].map(async (f) => [f, await screenCandidate(llm, job, cand(f))])
     )

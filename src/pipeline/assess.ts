@@ -43,9 +43,10 @@ export async function assess(llm: LLM, cv: string, reqs: Requirement[], secrets:
   guardPrompt(user, secrets);
   const heuristicInjection = detectInjection(cv);
 
-  let raw: { injection_attempt?: unknown; verdicts?: unknown } | null = null;
+  type Raw = { injection_attempt?: unknown; verdicts?: unknown };
+  let raw: Raw | null = null;
   try {
-    raw = (await llm.completeJson({ task: "assess", system: ASSESS_SYSTEM, user, input: { cv, requirements: shaped } })) as typeof raw;
+    raw = (await llm.completeJson({ task: "assess", system: ASSESS_SYSTEM, user, input: { cv, requirements: shaped } })) as Raw;
   } catch (err) {
     if (err instanceof PiiLeakError) throw err;
     raw = null;
