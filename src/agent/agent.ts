@@ -9,7 +9,7 @@ import { screenCandidate } from "../pipeline/screen.ts";
 import { guardPrompt } from "../pipeline/guard.ts";
 import { DRAFT_SYSTEM, draftUser } from "../prompts.ts";
 import type { ApprovalQueue } from "./approvals.ts";
-import type { Store } from "../store.ts";
+import { cvFingerprint, type Store } from "../store.ts";
 
 export interface Draft {
   kind: string;
@@ -93,7 +93,7 @@ export function createTools(ctx: {
       if (!input) return json({ error: `Unknown candidate ${candidate_id}` });
       const result = run.results[candidate_id] ?? (await screenCandidate(llm, job(), input));
       run.results[candidate_id] = result;
-      const prior = store.overridesFor(candidate_id).map((o) => o.detail);
+      const prior = store.overridesFor(cvFingerprint(result.redaction.redactedText)).map((o) => o.detail);
       log("screen", `${candidate_id}: ${result.decision.outcome} (score ${result.decision.score})${result.flags.length ? ` flags: ${result.flags.join(", ")}` : ""}`);
       return json({
         candidate_id,

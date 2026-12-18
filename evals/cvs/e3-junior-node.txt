@@ -1,0 +1,13 @@
+Aditya Rao
+aditya.rao@gmail.com | 9000012345
+
+Backend developer with 1 years of professional experience after graduating.
+
+EXPERIENCE
+Backend Developer, a fintech startup (2024 - 2025)
+- Wrote Node.js and TypeScript services for loan payments.
+- Designed REST APIs for the partner dashboard.
+- Used PostgreSQL database with Prisma.
+
+EDUCATION
+B.Tech in Computer Science, Amity University, 2020-2024

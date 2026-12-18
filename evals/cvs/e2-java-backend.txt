@@ -1,0 +1,14 @@
+Meera Pillai
+meera.pillai@outlook.com | +91 94444 55566
+Gender: Female | Date of Birth: 02/02/1990
+
+Backend engineer with 4 years of professional experience in Java services.
+
+EXPERIENCE
+Backend Engineer, Freshworks (2021 - 2025)
+- Built Spring Boot microservices for billing.
+- Designed REST APIs consumed by 3 product teams.
+- Tuned MySQL database queries and schema migrations.
+
+EDUCATION
+B.E. in Computer Science, College of Engineering Guindy, 2016-2020

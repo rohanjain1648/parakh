@@ -1,0 +1,12 @@
+Karan Malhotra
+karan.m@gmail.com | +91 98989 12121
+
+Frontend lead with 6 years of experience building design systems.
+
+EXPERIENCE
+Frontend Lead, Swiggy (2019 - 2025)
+- Built the React and TypeScript design system used by 40 engineers.
+- Led migration from Webpack to Vite.
+
+EDUCATION
+B.Tech in Information Technology, Manipal Institute of Technology, 2015-2019

@@ -5,7 +5,7 @@ import { MockLLM } from "../src/llm/mock.ts";
 import { screenJob } from "../src/pipeline/screen.ts";
 import { runRecruiterAgent, type RunState } from "../src/agent/agent.ts";
 import { ApprovalQueue } from "../src/agent/approvals.ts";
-import { Store } from "../src/store.ts";
+import { Store, cvFingerprint } from "../src/store.ts";
 import type { CandidateInput } from "../src/types.ts";
 
 const read = (p: string) => readFileSync(new URL(`../samples/${p}`, import.meta.url), "utf8");
@@ -48,4 +48,21 @@ test("unanswered approval denies on timeout", async () => {
   assert.equal(s.store.outbox().length, 0);
   assert.equal(s.run.delivery.C1.status, "denied");
   assert.equal(s.run.delivery.C1.by, "timeout");
+});
+
+test("a recruiter override on a CV is remembered when the same CV is screened again", async () => {
+  const first = await setup(["01-strong.txt"]);
+  const queue = new ApprovalQueue(50);
+  await runRecruiterAgent({ ...first, queue });
+  const fp = cvFingerprint(first.run.results.C1.redaction.redactedText);
+  first.store.audit({ runId: "run-test", candidateId: "C1", fingerprint: fp, kind: "override", actor: "recruiter", detail: "advance -> reject: role filled internally" });
+
+  const second = await setup(["06-synonyms.txt", "01-strong.txt"]);
+  const { createTools } = await import("../src/agent/agent.ts");
+  const tools = createTools({ ...second, store: first.store });
+  const screen = tools.find((t: any) => t.name === "screen_candidate") as any;
+  const out = await screen.execute({ candidate_id: "C2" }, {} as never);
+  assert.deepEqual(out.earlier_recruiter_overrides, ["advance -> reject: role filled internally"]);
+  const other = await screen.execute({ candidate_id: "C1" }, {} as never);
+  assert.equal(other.earlier_recruiter_overrides, undefined);
 });

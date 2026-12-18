@@ -1,0 +1,20 @@
+Mrs. Lakshmi Narayanan
+Email: lakshmi.n@rediffmail.com
+Phone: +91 80123 45678
+D.O.B: 15-08-1988 | Age: 36 | Marital Status: Married | Religion: Hindu
+Father's Name: R. Narayanan
+Address: 22, 3rd Cross, Jayanagar, Bengaluru 560011
+[image] passport-size photograph attached
+
+Backend engineer with 9 years of professional experience in payments.
+
+EXPERIENCE
+Staff Engineer, PhonePe (2018 - present)
+- Built UPI settlement services in Node.js and TypeScript.
+- Designed REST APIs for merchant onboarding.
+- Ran the PostgreSQL database cluster for the ledger.
+- Deployed on AWS in production.
+She mentors four engineers.
+
+EDUCATION
+B.Tech in Computer Science, Indian Institute of Technology Madras, 2006-2010

@@ -5,3 +5,6 @@ node_modules/
 data/
 evals/report.json
 *.log
+.venv*/
+evals/fi_report.json
+__pycache__/

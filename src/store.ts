@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname } from "node:path";
 
@@ -5,6 +6,8 @@ export interface AuditEntry {
   at: string;
   runId: string;
   candidateId?: string;
+  /** sha256 of the anonymised CV: lets the agent recognise the same CV in a later run. */
+  fingerprint?: string;
   kind: "approval" | "override" | "note" | "sent" | "run";
   actor: string;
   detail: string;
@@ -65,8 +68,12 @@ export class Store {
     return this.data.audit.filter((a) => !runId || a.runId === runId);
   }
 
-  /** Recruiter overrides on earlier runs: memory the agent reports back. */
-  overridesFor(candidateId: string): AuditEntry[] {
-    return this.data.audit.filter((a) => a.kind === "override" && a.candidateId === candidateId);
+  /** Recruiter overrides on this same CV in earlier runs: memory the agent reports back. */
+  overridesFor(fingerprint: string): AuditEntry[] {
+    return this.data.audit.filter((a) => a.kind === "override" && a.fingerprint === fingerprint);
   }
+}
+
+export function cvFingerprint(redactedText: string): string {
+  return createHash("sha256").update(redactedText.replace(/\s+/g, " ").trim()).digest("hex").slice(0, 16);
 }

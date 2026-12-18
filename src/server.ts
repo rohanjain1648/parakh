@@ -8,7 +8,7 @@ import { createLLM } from "./llm/client.ts";
 import { screenJob } from "./pipeline/screen.ts";
 import { runRecruiterAgent, type RunState } from "./agent/agent.ts";
 import { ApprovalQueue } from "./agent/approvals.ts";
-import { Store } from "./store.ts";
+import { Store, cvFingerprint } from "./store.ts";
 import type { CandidateInput } from "./types.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -142,7 +142,7 @@ const server = createServer(async (req, res) => {
       if (!["advance", "needs_clarification", "reject"].includes(outcome)) return send(res, 400, { error: "Pick an outcome." });
       if (!note) return send(res, 400, { error: "Say why you are overriding the agent. The note goes in the audit log." });
       run.overrides[cid] = { outcome, note, by: "recruiter", at: new Date().toISOString() };
-      store.audit({ runId: run.id, candidateId: cid, kind: "override", actor: "recruiter", detail: `${run.results[cid].decision.outcome} → ${outcome}: ${note}` });
+      store.audit({ runId: run.id, candidateId: cid, fingerprint: cvFingerprint(run.results[cid].redaction.redactedText), kind: "override", actor: "recruiter", detail: `${run.results[cid].decision.outcome} → ${outcome}: ${note}` });
       return send(res, 200, { ok: true });
     }
     if (req.method === "GET" && !path.startsWith("/api/")) {
