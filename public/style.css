@@ -204,7 +204,8 @@ tr.row-excluded { color: var(--ink-soft); }
 .logs details { background: var(--paper); border-radius: var(--r-md); padding: 0.9rem 1.1rem; }
 .logs summary { cursor: pointer; font-weight: 600; }
 .feed { margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 0.84rem; max-height: 280px; overflow: auto; display: flex; flex-direction: column; gap: 0.3rem; }
-.feed li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.5rem; }
+.feed li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.5rem; }
+.feed time { white-space: nowrap; }
 .feed time { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .feed .k-approval, .feed .k-sent { color: var(--gold); }
 .feed .k-error { color: var(--crimson); }
