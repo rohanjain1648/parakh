@@ -113,7 +113,7 @@ textarea {
 @keyframes pulse { 50% { opacity: 0.25; } }
 
 /* Approvals */
-.approvals { background: var(--paper); border-radius: var(--r-md); padding: 1.1rem 1.2rem; border-left: 4px solid var(--indigo); display: flex; flex-direction: column; gap: 0.6rem; }
+.approvals { background: var(--paper); border-radius: var(--r-md); padding: 1.1rem 1.2rem; outline: 1px solid var(--indigo); display: flex; flex-direction: column; gap: 0.6rem; }
 .approval { border-top: 1px solid var(--rule); padding-top: 0.8rem; display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; }
 .approval .meta { color: var(--ink-soft); font-size: 0.85rem; }
 .approval pre { grid-column: 1 / -1; margin: 0; white-space: pre-wrap; font: 0.9rem/1.5 var(--sans); background: var(--stone); padding: 0.7rem 0.8rem; border-radius: var(--r-sm); max-width: 75ch; }
@@ -189,9 +189,6 @@ textarea {
 .m-not_met { background: var(--crimson-wash); color: var(--crimson); }
 .m-unclear { background: var(--indigo-wash); color: var(--indigo); }
 .m-excluded { background: var(--stone); color: var(--ink-soft); }
-tr.row-met td.cvq { box-shadow: inset 3px 0 0 var(--gold); padding-left: 0.6rem; }
-tr.row-not_met td.cvq { box-shadow: inset 3px 0 0 var(--crimson); padding-left: 0.6rem; }
-tr.row-unclear td.cvq { box-shadow: inset 3px 0 0 var(--indigo); padding-left: 0.6rem; }
 tr.row-excluded { color: var(--ink-soft); }
 
 .anon summary, .override summary { cursor: pointer; font-weight: 500; }
